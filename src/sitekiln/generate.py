@@ -111,6 +111,8 @@ def generate_spec(
             spec, issues = None, [Issue("", str(exc))]
         if not issues:
             return Outcome(spec, attempt, validate(spec))
+        if attempt > retries:
+            break
         log(f"attempt {attempt}: {len(issues)} problem(s) in the spec, asking the model to fix them")
         messages = messages + [
             {"role": "assistant", "content": answer},
@@ -149,6 +151,8 @@ def generate_patch(
             ops, issues = None, [Issue("", str(exc))]
         if not issues:
             return Outcome(ops, attempt)
+        if attempt > retries:
+            break
         log(f"attempt {attempt}: the edit does not apply cleanly, asking the model to fix it")
         messages = messages + [
             {"role": "assistant", "content": answer},
