@@ -72,10 +72,18 @@ def _add_model_args(p: argparse.ArgumentParser) -> None:
     g.add_argument("--retries", type=int, default=2, help="times to send validation errors back to the model")
 
 
+def _display_path(path: Path) -> str:
+    """Path relative to the working folder, or absolute when that is impossible (another drive on Windows)."""
+    try:
+        return os.path.relpath(path)
+    except ValueError:
+        return str(path)
+
+
 def _print_build(result, s: Style, spec_path: Path | None = None) -> None:
     for note in result.notes:
         print(s.yellow("! ") + note)
-    rel = os.path.relpath(result.out_dir)
+    rel = _display_path(result.out_dir)
     pages = sum(1 for f in result.files if f.suffix == ".html")
     print(s.green("✓ ") + f"built {pages} page(s) into {rel}/ ({result.size / 1024:.1f} KB, no JavaScript)")
 
