@@ -1,0 +1,37 @@
+name: "sitekiln audit"
+description: "Check static HTML for common WCAG 2.2 Level A failures and annotate the pull request."
+author: "Víctor Barrera"
+branding:
+  icon: "check-circle"
+  color: "orange"
+inputs:
+  paths:
+    description: "HTML files or folders to check, separated by spaces."
+    required: true
+  strict:
+    description: "Fail on warnings too (true or false)."
+    required: false
+    default: "false"
+  python-version:
+    description: "Python version used to run sitekiln."
+    required: false
+    default: "3.12"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install sitekiln
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Audit
+      shell: bash
+      env:
+        SITEKILN_PATHS: ${{ inputs.paths }}
+        SITEKILN_STRICT: ${{ inputs.strict }}
+      run: |
+        args=(--format github)
+        if [ "$SITEKILN_STRICT" = "true" ]; then args+=(--strict); fi
+        # shellcheck disable=SC2086
+        sitekiln audit "${args[@]}" $SITEKILN_PATHS
