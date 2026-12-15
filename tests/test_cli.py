@@ -58,6 +58,14 @@ def test_edit_with_patch_file(tmp_path, capsys):
     assert json.loads((tmp_path / "sitekiln.json").read_text(encoding="utf-8"))["site"]["name"] == "Pan"
 
 
+def test_patch_file_that_is_not_json_is_a_clean_error(tmp_path, capsys):
+    run(capsys, "new", "a bakery", "-o", str(tmp_path), "--provider", "offline", "--no-build")
+    patch = tmp_path / "p.json"
+    patch.write_text("not json", encoding="utf-8")
+    code, _, err = run(capsys, "edit", "--patch", str(patch), "--spec", str(tmp_path), "--no-build")
+    assert code == 2 and "is not valid JSON" in err
+
+
 def test_unknown_offline_edit_is_a_clean_error(tmp_path, capsys):
     run(capsys, "new", "a bakery", "-o", str(tmp_path), "--provider", "offline", "--no-build")
     code, _, err = run(capsys, "edit", "write me a poem", "--spec", str(tmp_path), "--provider", "offline")
