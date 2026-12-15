@@ -146,7 +146,7 @@ sitekiln audit public/ --strict           # fail on warnings too
 | `form-label` field without a label | error | 1.3.1 |
 | `link-name` / `button-name` empty link or button | error | 2.4.4 / 4.1.2 |
 | `zoom` viewport blocks zooming | error | 1.4.4 |
-| `contrast` inline text colour below 4.5:1 | error | 1.4.3 |
+| `contrast` inline text and background colours below 4.5:1 | error | 1.4.3 |
 | `frame-title`, `empty-heading`, `input-image-alt` | error | 4.1.2 / 1.3.1 / 1.1.1 |
 | `link-text` "click here", "read more", "aquí"… | warning | 2.4.4 |
 | `heading-order`, `h1`, `main-landmark` | warning | 1.3.1 |
