@@ -149,7 +149,7 @@ It is a static check: it can't see colours set in stylesheets, content added by 
 ### GitHub Action
 
 ```yaml
-- uses: victorbarrera1/sitekiln@v0.1.0
+- uses: victorbarrera1/sitekiln@v0.1.1
   with:
     paths: _site          # files or folders, separated by spaces
     strict: "false"       # "true" fails on warnings too
