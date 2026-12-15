@@ -98,3 +98,15 @@ def test_schema(capsys):
 def test_missing_spec(tmp_path, capsys):
     code, _, err = run(capsys, "build", str(tmp_path / "nope.json"))
     assert code == 2 and "not found" in err
+
+
+def test_build_output_on_another_drive(tmp_path, capsys, monkeypatch):
+    run(capsys, "new", "a bakery", "-o", str(tmp_path / "s"), "--provider", "offline", "--no-build")
+
+    def other_drive(*_args, **_kwargs):
+        raise ValueError("path is on mount 'C:', start on mount 'D:'")
+
+    monkeypatch.setattr("sitekiln.cli.os.path.relpath", other_drive)
+    code, out, _ = run(capsys, "build", str(tmp_path / "s"))
+    assert code == 0
+    assert str(tmp_path / "s" / "dist") in out

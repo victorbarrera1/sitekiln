@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+
+- `sitekiln new` and `sitekiln build` no longer crash on Windows when the output folder is on another drive than the working folder.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
@@ -20,5 +26,6 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `sitekiln audit` for any HTML, with text, JSON and GitHub annotation output, and a composite GitHub Action.
 - Commands `new`, `build`, `edit`, `audit`, `check`, `schema` and `serve`.
 
-[Unreleased]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victorbarrera1/sitekiln/releases/tag/v0.1.0
