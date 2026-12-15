@@ -1,3 +1,7 @@
+import json
+import re
+from pathlib import Path
+
 from sitekiln.spec import SECTION_TYPES, SpecError, ensure_valid, to_json_schema, validate
 
 
@@ -96,3 +100,10 @@ def test_json_schema_export():
     assert hero["properties"]["type"] == {"const": "hero"}
     assert hero["required"][0] == "type"
     assert "x-tagged" not in str(schema)
+
+
+def test_readme_example_is_valid():
+    readme = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    block = re.search(r"## The spec.*?```json\r?\n(.*?)```", readme, re.S)
+    assert block, "the README has no spec example"
+    assert validate(json.loads(block.group(1))) == []
