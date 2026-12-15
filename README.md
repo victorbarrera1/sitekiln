@@ -111,6 +111,14 @@ Everything lives in one file, `sitekiln.json`, that you can commit, review and e
         { "type": "faq", "heading": "Questions",
           "items": [{ "question": "Do you have oat milk?", "answer": "Yes, at no extra cost." }] }
       ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        { "type": "contact", "heading": "Opening hours", "email": "hello@example.com",
+          "hours": ["Every day, 8:00 to 19:00"], "address": "Valparaíso" }
+      ]
     }
   ]
 }
