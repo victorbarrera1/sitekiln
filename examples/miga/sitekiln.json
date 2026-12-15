@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Miga",
+    "description": "Miga: good coffee, fresh bread and a table waiting for you (Valparaíso).",
+    "lang": "en",
+    "footer": "© Miga · Built with sitekiln",
+    "url": "https://miga.example.com"
+  },
+  "theme": {
+    "primary": "#9a3412",
+    "background": "#fffaf3",
+    "text": "#2b1d12",
+    "font": "serif",
+    "radius": 14
+  },
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Miga",
+      "sections": [
+        {
+          "type": "hero",
+          "heading": "Miga",
+          "subheading": "Good coffee, fresh bread and a table waiting for you — Valparaíso.",
+          "cta": {
+            "label": "See opening hours",
+            "href": "contact"
+          },
+          "secondary_cta": {
+            "label": "See what we offer",
+            "href": "#features"
+          }
+        },
+        {
+          "type": "features",
+          "id": "features",
+          "heading": "What we offer",
+          "items": [
+            {
+              "title": "Roasted in small batches",
+              "text": "Beans from small farms, roasted every week."
+            },
+            {
+              "title": "Baked every morning",
+              "text": "Bread and pastries made before we open."
+            },
+            {
+              "title": "Stay as long as you like",
+              "text": "Free wifi, plugs and quiet corners."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "How do I get in touch?",
+              "answer": "Use the contact page, or write to the email shown there."
+            },
+            {
+              "question": "Where are you?",
+              "answer": "Our address is on the contact page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "nav_label": "Contact",
+      "sections": [
+        {
+          "type": "contact",
+          "heading": "Contact",
+          "text": "Write to us and we will answer within a day.",
+          "email": "hello@example.com",
+          "hours": [
+            "Monday to Friday, 9:00 to 18:00"
+          ],
+          "address": "Valparaíso"
+        }
+      ]
+    }
+  ]
+}
