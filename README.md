@@ -43,7 +43,7 @@ dist/ ── static HTML, one stylesheet, no JavaScript ── audited before yo
 - **Contrast is measured, not hoped for.** The palette is checked with the WCAG formula and nudged until every pair passes AA (4.5:1). sitekiln tells you what it changed.
 - **Edits are diffs.** `sitekiln edit "make it dark"` turns your request into a [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902), shows the diff of the spec and only then rebuilds. No regenerating the whole site to change a colour.
 - **An audit you can use on any site.** `sitekiln audit` checks any HTML (yours, a template's, another AI tool's) and has a GitHub Action that annotates pull requests.
-- **Small, boring output.** About 8 KB for a two-page site. `sitemap.xml`, `robots.txt`, `llms.txt`, Open Graph and canonical tags included.
+- **Small, boring output.** About 8 KB for a two-page site. `llms.txt` and Open Graph tags included; set `site.url` in the spec to also get `sitemap.xml`, `robots.txt` and canonical tags.
 - **Zero dependencies.** Python standard library only, Python 3.10+, Linux, macOS and Windows.
 
 ## Install
