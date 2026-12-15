@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from sitekiln import __version__
 from sitekiln.cli import main
 
 
@@ -14,7 +15,7 @@ def run(capsys, *args):
 def test_version(capsys):
     with pytest.raises(SystemExit):
         main(["--version"])
-    assert "sitekiln 0.1.0" in capsys.readouterr().out
+    assert f"sitekiln {__version__}" in capsys.readouterr().out
 
 
 def test_new_builds_and_audits(tmp_path, capsys):
