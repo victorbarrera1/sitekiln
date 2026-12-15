@@ -43,7 +43,7 @@ dist/ ── static HTML, one stylesheet, no JavaScript ── audited before yo
 - **Contrast is measured, not hoped for.** The palette is checked with the WCAG formula and nudged until every pair passes AA (4.5:1). sitekiln tells you what it changed.
 - **Edits are diffs.** `sitekiln edit "make it dark"` turns your request into a [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902), shows the diff of the spec and only then rebuilds. No regenerating the whole site to change a colour.
 - **An audit you can use on any site.** `sitekiln audit` checks any HTML (yours, a template's, another AI tool's) and has a GitHub Action that annotates pull requests.
-- **Small, boring output.** About 8 KB for a two-page site. `sitemap.xml`, `robots.txt`, `llms.txt`, Open Graph and canonical tags included.
+- **Small, boring output.** About 8 KB for a two-page site. `llms.txt` and Open Graph tags included; set `site.url` in the spec to also get `sitemap.xml`, `robots.txt` and canonical tags.
 - **Zero dependencies.** Python standard library only, Python 3.10+, Linux, macOS and Windows.
 
 ## Install
@@ -111,6 +111,14 @@ Everything lives in one file, `sitekiln.json`, that you can commit, review and e
         { "type": "faq", "heading": "Questions",
           "items": [{ "question": "Do you have oat milk?", "answer": "Yes, at no extra cost." }] }
       ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        { "type": "contact", "heading": "Opening hours", "email": "hello@example.com",
+          "hours": ["Every day, 8:00 to 19:00"], "address": "Valparaíso" }
+      ]
     }
   ]
 }
@@ -138,7 +146,7 @@ sitekiln audit public/ --strict           # fail on warnings too
 | `form-label` field without a label | error | 1.3.1 |
 | `link-name` / `button-name` empty link or button | error | 2.4.4 / 4.1.2 |
 | `zoom` viewport blocks zooming | error | 1.4.4 |
-| `contrast` inline text colour below 4.5:1 | error | 1.4.3 |
+| `contrast` inline text and background colours below 4.5:1 | error | 1.4.3 |
 | `frame-title`, `empty-heading`, `input-image-alt` | error | 4.1.2 / 1.3.1 / 1.1.1 |
 | `link-text` "click here", "read more", "aquí"… | warning | 2.4.4 |
 | `heading-order`, `h1`, `main-landmark` | warning | 1.3.1 |
@@ -149,7 +157,7 @@ It is a static check: it can't see colours set in stylesheets, content added by 
 ### GitHub Action
 
 ```yaml
-- uses: victorbarrera1/sitekiln@v0.1.1
+- uses: victorbarrera1/sitekiln@v0.1.2
   with:
     paths: _site          # files or folders, separated by spaces
     strict: "false"       # "true" fails on warnings too

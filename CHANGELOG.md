@@ -6,6 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-15
+
+### Fixed
+
+- `sitekiln edit --patch` reports a clear error instead of a traceback when the patch file is not valid JSON.
+- The last failed attempt with a model no longer says that sitekiln is asking the model to fix the spec again.
+- The spec example in the README links to a page that exists, so it passes `sitekiln check`.
+- The README says that `sitemap.xml`, `robots.txt` and canonical tags need `site.url`, and that the `contrast` rule only reads inline colours.
+
 ## [0.1.1] - 2026-12-15
 
 ### Fixed
@@ -26,6 +35,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `sitekiln audit` for any HTML, with text, JSON and GitHub annotation output, and a composite GitHub Action.
 - Commands `new`, `build`, `edit`, `audit`, `check`, `schema` and `serve`.
 
-[Unreleased]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/victorbarrera1/sitekiln/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victorbarrera1/sitekiln/releases/tag/v0.1.0

@@ -54,6 +54,17 @@ def test_gives_up_after_retries():
         generate_spec(Scripted(["{}", "{}"]), "a bakery", retries=1)
 
 
+def test_last_attempt_does_not_promise_another_try():
+    logs = []
+    with pytest.raises(SpecError):
+        generate_spec(Scripted(["{}", "{}"]), "a bakery", retries=1, log=logs.append)
+    assert len(logs) == 1
+    logs.clear()
+    with pytest.raises(SpecError):
+        generate_patch(Scripted(["nope", "nope"]), draft_spec("a bakery"), "x", retries=1, log=logs.append)
+    assert len(logs) == 1
+
+
 def test_offline_provider_needs_no_model():
     out = generate_spec(OfflineProvider(), 'a gym called "Apex"')
     assert out.attempts == 0 and out.value["site"]["name"] == "Apex"

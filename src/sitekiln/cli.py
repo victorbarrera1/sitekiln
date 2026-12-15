@@ -158,7 +158,12 @@ def cmd_edit(args: argparse.Namespace) -> int:
     spec_path = _spec_path(args.spec)
     spec = load(spec_path)
     if args.patch:
-        ops = json.loads(Path(args.patch).read_text(encoding="utf-8"))
+        try:
+            ops = json.loads(Path(args.patch).read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise PatchError(
+                f"{args.patch} is not valid JSON (line {exc.lineno}, column {exc.colno}): {exc.msg}"
+            ) from exc
         if isinstance(ops, dict):
             ops = ops.get("patch", ops)
         after = apply_patch(spec, ops)
