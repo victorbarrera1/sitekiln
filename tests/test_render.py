@@ -121,7 +121,7 @@ def test_every_offline_draft_passes_the_audit(tmp_path, kind, lang):
 
 
 def test_spanish_site(tmp_path):
-    spec = draft_spec('Un gimnasio llamado "Apex" en Antofagasta')
+    spec = draft_spec('Un gimnasio llamado "Cumbre" en Talca')
     build(spec, tmp_path)
     html = read(tmp_path / "index.html")
     assert '<html lang="es">' in html

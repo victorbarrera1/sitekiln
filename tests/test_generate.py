@@ -66,8 +66,8 @@ def test_last_attempt_does_not_promise_another_try():
 
 
 def test_offline_provider_needs_no_model():
-    out = generate_spec(OfflineProvider(), 'a gym called "Apex"')
-    assert out.attempts == 0 and out.value["site"]["name"] == "Apex"
+    out = generate_spec(OfflineProvider(), 'a gym called "Cumbre"')
+    assert out.attempts == 0 and out.value["site"]["name"] == "Cumbre"
 
 
 def test_patch_from_model_with_repair():
