@@ -40,9 +40,9 @@ def test_detect_kind(brief, kind):
 
 
 def test_detect_name_and_city():
-    assert detect_name('a gym called "Apex Fitness"') == "Apex Fitness"
+    assert detect_name('a gym called "Cumbre Fitness"') == "Cumbre Fitness"
     assert detect_name("a dentist named Sonrisa Clara in Talca") == "Sonrisa Clara"
-    assert detect_name("una farmacia llamada Farmacia Real") == "Farmacia Real"
+    assert detect_name("una farmacia llamada Farmacia Aurora") == "Farmacia Aurora"
     assert detect_name("a bakery") is None
     assert detect_city("a bakery in San Francisco") == "San Francisco"
     assert detect_city("una botillería en Viña del Mar") == "Viña del Mar"
